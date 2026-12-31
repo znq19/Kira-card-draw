@@ -1,29 +1,29 @@
-# 抽卡器 `kira_card_draw`（KiraAI）
+# 抽牌器 `kira_card_draw`（KiraAI）
 
-从内置 mi_poker（Minis Shen 专属）、扑克牌、百年经典塔罗和自定义图片牌池中随机或指定抽卡；支持查询牌池/卡名、临时排除，并直接把合成卡图或翻牌 GIF 发到当前会话。
+从内置 mi_poker（Minis Shen 专属）、扑克牌、百年经典塔罗和自定义图片牌池中随机或指定抽牌；支持查询牌池/卡名、临时排除，并直接把合成卡图或翻牌 GIF 发到当前会话。
 
 - 作者：沈闵时/minis shen+znq19
 - 仓库：https://github.com/znq19/Kira-card-draw
-- 版本：1.2.0
+- 版本：1.2.1
 - 许可证：AGPL-3.0（内置牌面资产许可见下方「内置牌池与许可」）
 
 ## 功能
 
-- 一个工具 `draw_cards`：`action="draw"` 抽卡，`action="list"` 查询牌池/卡名。
+- 一个工具 `draw_cards`：`action="draw"` 抽牌，`action="list"` 查询牌池/卡名。
 - 内置牌池：
   - `mi_poker`：Minis Shen 专属 54 张（52 张 + 大王/小王），每张有独立卡面、点数花色和 ≤20 字文案。
   - `poker`：English pattern 英式扑克牌 54 张（52 + 大王/小王）。
   - `tarot`：百年经典塔罗（Rider-Waite-Smith 1909）全 78 张。
 - 自定义牌池：把图片文件夹放进 `data/plugin_data/kira_card_draw/pools/<文件夹名>/`，每个图片文件是一张卡。
-- 抽卡：随机抽、指定抽（序号/范围/卡名）、多牌池合并抽或分开抽、临时排除。
+- 抽牌：随机抽、指定抽（序号/范围/卡名）、多牌池合并抽或分开抽、临时排除。
 - 卡图：默认抽完直接发到当前会话；可开启翻牌 GIF（卡背→卡面→停留→翻回），不需要 LLM 再用 `<file>`/`<img>` 标签。
-- 配置/牌池/卡背热更新：WebUI 保存配置或手动改配置/增删牌池或卡背图片，下一次抽卡/查询自动生效。
+- 配置/牌池/卡背热更新：WebUI 保存配置或手动改配置/增删牌池或卡背图片，下一次抽牌/查询自动生效。
 
 ## 安装
 
 1. 把压缩包解压到 KiraAI 的 `data/plugins/`，得到 `data/plugins/kira_card_draw/`（里面直接有 `main.py`、`manifest.json`、`schema.json`、`presets/`）。
-2. 重启 KiraAI，或在插件页面重新加载插件。插件列表里会出现「抽卡器」。
-3. 只依赖 Python 标准库；生成卡图需要 Pillow（KiraAI 自带）。没有 Pillow 时仍可抽卡/查询，只是不生成卡图。
+2. 重启 KiraAI，或在插件页面重新加载插件。插件列表里会出现「抽牌器」。
+3. 只依赖 Python 标准库；生成卡图需要 Pillow（KiraAI 自带）。没有 Pillow 时仍可抽牌/查询，只是不生成卡图。
 
 ## 卡池与卡名规则
 
@@ -89,7 +89,7 @@ data/plugin_data/kira_card_draw/pools/<文件夹名>/
 - 文件夹名允许中文；`mi_poker`、`poker`、`tarot` 是内置保留名（`pools/mi_poker/`、`pools/poker/`、`pools/tarot/` 会被忽略并 warning）。
 - 跳过指向 `pools/` 之外的符号链接。
 
-## 配置（WebUI → 插件 → 抽卡器 → 配置）
+## 配置（WebUI → 插件 → 抽牌器 → 配置）
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -174,7 +174,7 @@ data/plugin_data/kira_card_draw/pools/<文件夹名>/
 
 | 参数 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `action` | string | `"draw"` | `"draw"` 抽卡；`"list"` 查询牌池/卡名 |
+| `action` | string | `"draw"` | `"draw"` 抽牌；`"list"` 查询牌池/卡名 |
 | `pool` | string | 不填 | draw：单个牌池；list：要查看的牌池。draw 不填 = 默认牌池 |
 | `pools` | string[] | 不填 | draw：多个牌池（与 `pool` 二选一） |
 | `count` | integer | 1 | 随机抽几张；`merge` 时总张数；`separate` 且没给 `counts` 时每池各抽几张 |
@@ -216,7 +216,7 @@ draw_cards(action="list", pool="mi_poker", range="40-45")
 - 超过 200 张只显示前 200 张，并提示用 `range` 分段查看。
 - `range` 只在 `action="list"` 且填了 `pool` 时生效；不填 `pool` 时忽略。
 
-### 抽卡（`action="draw"`）
+### 抽牌（`action="draw"`）
 
 ```text
 draw_cards(count=2)
@@ -282,7 +282,7 @@ draw_cards(pool="poker", count=1, exclude=["poker/方片4", "红桃A"])
 ```
 
 - 格式同 `excluded_cards`；不写牌池 = 所有牌池同名卡。
-- 只对本次随机抽卡生效；不写入配置；找不到的项在结果里提示，不报错。
+- 只对本次随机抽牌生效；不写入配置；找不到的项在结果里提示，不报错。
 
 ### 发卡图
 
@@ -303,7 +303,7 @@ draw_cards(pool="poker", count=1, exclude=["poker/方片4", "红桃A"])
 当存在非 `poker` 的已启用牌池时（默认包含 `mi_poker` 和 `tarot`），插件会在 system prompt 追加一行可用牌池提示，例如：
 
 ```text
-[抽卡器] 可用牌池：mi_poker（Minis Shen 专属）、poker（内置扑克牌）、tarot（内置百年经典塔罗）、anime。默认牌池：mi_poker。调用 draw_cards 时用 pool/pools 指定牌池；查看牌池里的卡名和数量用 draw_cards(action="list", pool="牌池名")。send_image 默认 true，抽卡图会自动发送到当前会话；若结果提示已发送，不要重复发送。
+[抽牌器] 可用牌池：mi_poker（Minis Shen 专属）、poker（内置扑克牌）、tarot（内置百年经典塔罗）、anime。默认牌池：mi_poker。调用 draw_cards 时用 pool/pools 指定牌池；查看牌池里的卡名和数量用 draw_cards(action="list", pool="牌池名")。send_image 默认 true，抽牌图会自动发送到当前会话；若结果提示已发送，不要重复发送。
 ```
 
 只启用 `poker` 时不注入。
@@ -312,8 +312,8 @@ draw_cards(pool="poker", count=1, exclude=["poker/方片4", "红桃A"])
 
 - WebUI 保存配置后，KiraAI 会自动重新初始化插件。
 - 手动修改 `data/config/plugins/kira_card_draw.json`：插件在每次工具调用/提示词注入前检查文件变化，变化就重新读取，不用重启。
-- 牌池文件夹增删图片：下一次抽卡/查询自动生效（按文件夹 mtime 缓存，自动失效）。
-- 卡背文件夹增删图片：下一次抽卡自动生效（内置 `presets/backs/` 与自定义 `data/plugin_data/kira_card_draw/backs/` 均按 mtime 缓存）。
+- 牌池文件夹增删图片：下一次抽牌/查询自动生效（按文件夹 mtime 缓存，自动失效）。
+- 卡背文件夹增删图片：下一次抽牌自动生效（内置 `presets/backs/` 与自定义 `data/plugin_data/kira_card_draw/backs/` 均按 mtime 缓存）。
 - 修改插件代码后，用插件页面的「重新加载」即可热重载。
 
 ## 内置牌池与许可
@@ -335,6 +335,11 @@ draw_cards(pool="poker", count=1, exclude=["poker/方片4", "红桃A"])
 <details>
 <summary>更新日志</summary>
 
+### 1.2.1
+
+- 插件统一更名为「抽牌器」；manifest/README/提示词/工具描述统一使用「抽牌」表述。
+- 版本前进至 1.2.1。
+
 ### 1.2.0
 
 - 新增内置牌池 `mi_poker`：Minis Shen 专属 54 张（52 张 + 大王/小王），默认牌池改为 `mi_poker`；旧 `poker` 保留。
@@ -346,12 +351,12 @@ draw_cards(pool="poker", count=1, exclude=["poker/方片4", "红桃A"])
 
 ### 1.1.0
 
-- 重做为唯一工具 `draw_cards`：`action="draw"` 抽卡 / `action="list"` 查询牌池和卡名。
+- 重做为唯一工具 `draw_cards`：`action="draw"` 抽牌 / `action="list"` 查询牌池和卡名。
 - 新增牌池系统：内置 `poker`（English pattern 54 张）、内置 `tarot`（百年经典塔罗 78 张）、自定义 `pools/<文件夹>/`。
 - 卡名 = 文件名去扩展名并去掉开头 `^\d+_` 排序前缀；所有牌池按完整文件名自然排序。
 - 配置：`enabled_pools`（1 个=默认+全部启用；2+ 个=第一个默认+白名单）、`blacklist_pools`、`excluded_cards`（精确匹配，不再兼容别名）。
 - 删除 `include_jokers`、`deck_preset`、`classic_vector`、`kenney_pixel`。
-- 抽卡支持：单/多牌池、合并/分开、指定抽（序号/范围/卡名）、临时排除。
+- 抽牌支持：单/多牌池、合并/分开、指定抽（序号/范围/卡名）、临时排除。
 - 查询支持：牌池列表、某牌池全部卡、范围/离散序号。
 - 卡图：6 列网格、每张图最多 60 张、超过自动拆图；`send_image` 默认 `true`，直接发到当前会话；失败返回路径兜底。
 - 发送结果文案明确区分牌与卡图：`本次抽到的牌已合成为 N 张卡图，并发送到当前会话。`
@@ -360,5 +365,5 @@ draw_cards(pool="poker", count=1, exclude=["poker/方片4", "红桃A"])
 
 ### 1.0.0
 
-- 初始版本：扑克牌抽卡工具，支持排除列表、大小王和三套牌面预设。
+- 初始版本：扑克牌抽牌工具，支持排除列表、大小王和三套牌面预设。
 </details>

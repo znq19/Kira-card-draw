@@ -183,7 +183,7 @@ def test_manifest_schema_consistency():
     assert manifest["plugin_id"] == "kira_card_draw"
     assert manifest["author"] == "沈闵时/minis shen+znq19"
     assert manifest["repo"] == "https://github.com/znq19/Kira-card-draw"
-    assert manifest["version"] == "1.2.0"
+    assert manifest["version"] == "1.2.1"
     assert manifest["icon"] == "icon.png"
     assert (ROOT / "icon.png").is_file()
     assert set(schema) == {

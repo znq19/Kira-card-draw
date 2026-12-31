@@ -1,7 +1,7 @@
 {
     "display_name": "Card Drawer",
     "plugin_id": "kira_card_draw",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "author": "沈闵时/minis shen+znq19",
     "description": "可自定义多组卡牌的随机多种方式并合成翻牌动画gif发送的抽牌工具，预设扑克牌（minis shen专属皮肤）、英式扑克牌和百年经典塔罗牌全套。",
     "repo": "https://github.com/znq19/Kira-card-draw",
@@ -10,7 +10,7 @@
     "core_version": ">=3.5.0",
     "locales": {
         "zh": {
-            "display_name": "抽卡器",
+            "display_name": "抽牌器",
             "description": "可自定义多组卡牌的随机多种方式并合成翻牌动画gif发送的抽牌工具，预设扑克牌（minis shen专属皮肤）、英式扑克牌和百年经典塔罗牌全套。"
         }
     }

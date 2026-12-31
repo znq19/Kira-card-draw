@@ -57,8 +57,8 @@ LIST_RANGE_CAP = 200
 MAX_FLIP_CARDS = 20
 
 TOOL_DESCRIPTION = (
-    '抽卡/查牌工具。action="draw"（默认）抽卡；action="list" 查询牌池/卡名。'
-    "抽卡：pool/pools 选牌池（不填用默认牌池）；count 张数；"
+    '抽牌/查牌工具。action="draw"（默认）抽牌；action="list" 查询牌池/卡名。'
+    "抽牌：pool/pools 选牌池（不填用默认牌池）；count 张数；"
     'mode="merge" 合并抽（默认），mode="separate" 按 counts 每池各抽；'
     "cards 指定抽（序号/范围/卡名，单牌池，绕过排除）；"
     'exclude 临时排除（"牌池/卡名" 或 "卡名"）。'
@@ -76,7 +76,7 @@ TOOL_PARAMS = {
             "type": "string",
             "enum": ["draw", "list"],
             "default": "draw",
-            "description": "draw=抽卡（默认）；list=查询牌池/卡名",
+            "description": "draw=抽牌（默认）；list=查询牌池/卡名",
         },
         "pool": {
             "type": "string",
@@ -852,7 +852,7 @@ class CardDrawPlugin(BasePlugin):
     ):
         if kwargs:
             logger.debug("draw_cards ignored unknown args: %s", list(kwargs))
-        prefix = "抽卡失败"
+        prefix = "抽牌失败"
         try:
             if action is None:
                 action = "draw"
@@ -910,10 +910,10 @@ class CardDrawPlugin(BasePlugin):
         else:
             default_part = "默认牌池不可用，请指定 pool/pools。"
         content = (
-            f"[抽卡器] 可用牌池：{'、'.join(labels)}。{default_part}"
+            f"[抽牌器] 可用牌池：{'、'.join(labels)}。{default_part}"
             "调用 draw_cards 时用 pool/pools 指定牌池；查看牌池里的卡名和数量用 "
             'draw_cards(action="list", pool="牌池名")。'
-            "send_image 默认 true，抽卡图会自动发送到当前会话；若结果提示已发送，不要重复发送。"
+            "send_image 默认 true，抽牌图会自动发送到当前会话；若结果提示已发送，不要重复发送。"
         )
         request.system_prompt.append(
             Prompt(
